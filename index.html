@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Samira — Orchestra di progetti</title>
+<link rel="stylesheet" href="stile.css"></head><body class="loading">
+<header><span class="brand">Samira.</span></header>
+<!-- MODIFICA QUI — testi del benvenuto e dei pulsanti -->
+<main><section id="intro" aria-label="Introduzione">
+<button id="enter" disabled aria-label="Entra nella sala d’orchestra">
+<span class="bubble">ciao, sono Samira. Stai per entrare nella mia orchestra. Buon ascolto</span>
+<svg viewBox="0 0 140 170" width="110" height="140" aria-hidden="true">
+<defs><pattern id="china" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="currentColor"/><path d="m-1 3 4-4m0 4 2-2" stroke="var(--carta)" stroke-width=".42"/></pattern></defs>
+<path d="M70 119 Q42 111 28 128 Q13 150 33 155 Q55 161 76 143 Q84 135 82 120 L85 51 Q109 61 111 80 Q131 59 105 38 Q88 24 86 14 L79 16 Z" fill="url(#china)" stroke="currentColor" stroke-width="2.3"/>
+</svg>
+<span id="loadingText" class="small" role="status">gli strumenti si stanno scaldando</span>
+<progress id="progress" max="3" value="0" aria-label="Caricamento della sala"></progress></button></section>
+<section id="hall" hidden>
+<div id="stage" tabindex="0" aria-label="Sala 3D. Cammina con WASD e trascina per guardarti intorno."><canvas id="world"></canvas><i id="baton"></i><span id="dirigiTag" hidden>dirigi</span>
+<div id="boardTools" hidden><button id="undo">Annulla tratto</button><button id="endBoard">Fine ↗</button></div>
+<aside id="guide"><p id="speech" role="status" hidden></p><button id="guideButton" aria-label="Apri la guida di Samira" aria-haspopup="dialog"><svg viewBox="0 0 140 170" width="110" height="140" aria-hidden="true">
+<defs><pattern id="china-guida" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="currentColor"/><path d="m-1 3 4-4m0 4 2-2" stroke="var(--carta)" stroke-width=".42"/></pattern></defs>
+<path d="M70 119 Q42 111 28 128 Q13 150 33 155 Q55 161 76 143 Q84 135 82 120 L85 51 Q109 61 111 80 Q131 59 105 38 Q88 24 86 14 L79 16 Z" fill="url(#china-guida)" stroke="currentColor" stroke-width="2.3"/>
+</svg></button></aside>
+<div id="pad" aria-label="Movimento"><button data-move="forward" aria-label="Avanti">↑</button><button data-move="left" aria-label="Passo a sinistra">←</button><button data-move="back" aria-label="Indietro">↓</button><button data-move="right" aria-label="Passo a destra">→</button></div></div>
+
+<section id="podium" aria-label="Controlli di direzione" hidden><h3>Beethoven · Sinfonia n. 7 in La maggiore</h3><p class="small" id="trackCredit"></p><div class="row controls"><button id="play" class="dark">Attiva audio e dirigi</button><button id="restart">Ricomincia</button><button id="leave">Scendi dal podio</button></div><p role="status" id="status"></p></section></section></main>
+
+<dialog id="book" aria-labelledby="category"><div class="spread"><span class="small" id="instrument"></span><button id="closeBook">← Torna alla sala</button></div><h2 id="category"></h2><div class="staff"></div><article aria-live="polite"><small id="meta"></small><h3 id="projectTitle"></h3><p id="description"></p><img id="projectImage" hidden alt=""></article><div class="staff"></div><div class="spread"><button id="prev">← Precedente</button><small id="pageNumber"></small><button id="next">Successiva →</button></div></dialog>
+<dialog id="index" aria-labelledby="indexTitle"><h2 id="indexTitle">Gli spartiti.</h2><div id="entries"></div><button onclick="this.closest('dialog').close()">Chiudi indice</button></dialog>
+<dialog id="help" aria-labelledby="helpTitle"><h2 id="helpTitle">La nota di Samira</h2><p>Cammina con W, A, S, D o con i quattro comandi sul palco. Trascina per guardarti intorno, anche verso l’alto. Le frecce laterali ruotano la visuale. Tocca uno strumento per sentirlo. Tocca il podio per dirigere, oppure premi D con il tasto Maiusc. Con L apri la lavagna. Ogni pallino apre i progetti di uno strumento. Puoi anche scegliere una disciplina dall’indice. Sfoglia con le frecce, uno swipe o i pulsanti. Premi Esc per tornare. Sul podio puoi dare l’attacco a Beethoven.</p><div id="explore"><button id="listBtn">Indice dei progetti</button><button id="reset">Vista d’insieme</button><button id="conduct" hidden>dirigi</button><button id="boardShortcut">Lavagna</button></div>
+<div class="row"><button id="audioSwitch">Disattiva audio</button><label>Volume <input id="volume" type="range" min="0" max="1" step=".01" aria-label="Volume"></label></div>
+<button onclick="this.closest('dialog').close()">Chiudi guida</button></dialog>
+
+<script src="orchestra.js"></script></body></html>

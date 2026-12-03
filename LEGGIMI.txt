@@ -1,0 +1,25 @@
+SAMIRA — ORCHESTRA
+
+Apri index.html dopo aver estratto la cartella ZIP. Puoi anche aprire la cartella in VS Code e usare Live Server. Conserva insieme index.html, stile.css, orchestra.js e audio/.
+
+ESPLORARE
+Muoviti con le quattro frecce sullo schermo o con WASD. Trascina la scena per ruotare la visuale. Tocca uno strumento per sentirlo, oppure il pallino sul suo spartito per sfogliare i progetti. La nota in basso a destra apre la guida, l’indice e il controllo audio.
+
+Tocca la lavagna sulla parete di fondo per avvicinarti e disegnare. “Annulla tratto” cancella l’ultimo segno. “Fine” o Esc ti riporta alla sala. Il browser conserva il disegno sul dispositivo quando consente il salvataggio locale.
+
+Passa sul podio per leggere “dirigi”. Un clic o un tocco dà l’attacco. Da tastiera puoi usare Maiusc+D. Il comando L apre la lavagna.
+
+AUDIO
+I cinque suoni singoli sono file WAV locali, realizzati con FluidSynth e TimGM6mb. La sala è silenziosa fino al tocco.
+La Sinfonia n. 7 in La maggiore, op. 92, di Ludwig van Beethoven viene riprodotta in quattro movimenti dalla registrazione della Symphony of the Air diretta da Leopold Stokowski su Internet Archive. Se la registrazione non è raggiungibile, il podio riproduce uno studio locale dell’apertura dell’Allegretto. Lo studio è una breve riduzione realizzata per questo portfolio.
+Registrazione integrale: https://archive.org/details/lp_beethoven-symphony-no-7-a-major-opus-92_leopold-stokowski-symphony-of-the-air
+Partitura di riferimento per lo studio: https://www.mutopiaproject.org/ftp/BeethovenLv/O92/Symphony7_2/Symphony7_2-let.pdf
+
+PERSONALIZZARE
+Cerca MODIFICA QUI con Cmd+F o Ctrl+F.
+• index.html — fumetto iniziale, nome e diciture dei comandi.
+• stile.css — variabili --carta e --inchiostro (colori esadecimali a sei cifre). In fondo al file trovi il carattere della sala, il movimento della nota e l’aspetto dei fumetti. Helvetica Neue viene usato quando disponibile, con Helvetica e Arial come alternative.
+• orchestra.js — strumenti contiene categorie, colori dei pallini e pagine di esempio. Puoi sostituire i progetti o aggiungere altre pagine. Per una pagina definitiva imposta demo a false.
+• orchestra.js — stations contiene le posizioni degli strumenti. voices definisce i sintetizzatori di riserva e fileNote i percorsi dei cinque campioni WAV.
+• orchestra.js — musica.tracce contiene le tracce dell’esecuzione. Per usare una tua registrazione locale, inseriscila in audio/ e imposta tracce: ["audio/beethoven-7.mp3"]. Aggiorna anche crediti e fonte.
+• orchestra.js — alla fine di loadRoom trovi i tempi delle due frasi iniziali, in millisecondi.
